@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Билеты</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        table { border-collapse: collapse; width: 100%; background: white; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #28a745; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        a { display: inline-block; margin-bottom: 20px; text-decoration: none; color: #007bff; }
+    </style>
+</head>
+<body>
+    <a href="/">← На главную</a>
+    <h1>Проданные билеты</h1>
+    <div style="margin-bottom: 20px;">
+        <a href="/download/pdf" style="background-color: #dc3545; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; margin-right: 10px; font-weight: bold;">Скачать в PDF</a>
+        <a href="/download/excel" style="background-color: #198754; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; font-weight: bold;">Скачать в Excel</a>
+    </div>
+    <table>
+        <tr>
+            <th>ID Билета</th>
+            <th>Пассажир</th>
+            <th>Рейс</th>
+            <th>Место</th>
+            <th>Цена</th>
+            <th>Статус</th>
+        </tr>
+        {% for ticket in tickets %}
+        <tr>
+            <td>{{ ticket[0] }}</td>
+            <td>{{ ticket[1] }}</td>
+            <td>{{ ticket[2] }}</td>
+            <td>{{ ticket[3] }}</td>
+            <td>{{ ticket[4] }} руб.</td>
+            <td>{{ ticket[5] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

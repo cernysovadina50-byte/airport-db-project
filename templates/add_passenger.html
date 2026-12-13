@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить пассажира</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        input { display: block; margin: 10px 0; padding: 8px; width: 300px; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <a href="/">← На главную</a>
+    <h1>Добавить нового пассажира</h1>
+    <form method="POST">
+        <label>ФИО:</label>
+        <input type="text" name="full_name" required>
+        <label>Номер паспорта:</label>
+        <input type="text" name="passport_no" placeholder="4512 123456" pattern="\d{4} \d{6}" title="Введите 4 цифры, пробел и 6 цифр (например: 4512 123456)" required>
+        <button type="submit">Добавить</button>
+    </form>
+</body>
+</html>
+
